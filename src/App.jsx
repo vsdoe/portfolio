@@ -1,73 +1,173 @@
+import { useEffect, useRef, useState } from 'react';
+import { content, links } from './content';
 
-import Nav from './components/Nav';
-import Home from './components/Home';
-import Projects from './components/Projects';
-import Research from './components/Research';
-import Journey from './components/Journey';
-import About from './components/About';
-import Sidekick from './components/Sidekick';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedin, faGithub } from "@fortawesome/free-brands-svg-icons";
-import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+const SECTION_IDS = ['home', 'projects', 'thesis', 'journey'];
 
-import './redesign.css';
+// Read a saved choice, or fall back to what the browser prefers.
+function initialLang() {
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved === 'en' || saved === 'de') return saved;
+  } catch {}
+  return navigator.language?.toLowerCase().startsWith('de') ? 'de' : 'en';
+}
+
+function initialTheme() {
+  try {
+    const saved = localStorage.getItem('theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {}
+  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function save(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
 
 export default function App() {
+  const [lang, setLang] = useState(initialLang);
+  const [theme, setTheme] = useState(initialTheme);
+  const [active, setActive] = useState(0);
+  const scroller = useRef(null);
+  const sections = useRef([]);
+  const t = content[lang];
+
+  // Keep <html> in sync with language and theme.
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    save('lang', lang);
+  }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    save('theme', theme);
+  }, [theme]);
+
+  // Track which slide is on screen, and keep the URL hash in step (#projects, #thesis ...).
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const i = sections.current.indexOf(entry.target);
+            setActive(i);
+            const url = i === 0 ? location.pathname : `#${SECTION_IDS[i]}`;
+            history.replaceState(null, '', url);
+          }
+        });
+      },
+      { root: scroller.current, threshold: 0.55 }
+    );
+    sections.current.forEach((el) => el && observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // Open on the slide named in the URL, e.g. divyagupta.de/#thesis
+  useEffect(() => {
+    const i = SECTION_IDS.indexOf(location.hash.slice(1));
+    if (i > 0) sections.current[i]?.scrollIntoView();
+  }, []);
+
+  const goTo = (i) => sections.current[i]?.scrollIntoView({ behavior: 'smooth' });
+  const slide = (i) => ({
+    id: SECTION_IDS[i],
+    ref: (el) => (sections.current[i] = el),
+    className: `slide${active === i ? ' is-active' : ''}`,
+  });
+
   return (
     <>
-      <div id="app" className="portfolio-app">
-        <Nav />
-
-        <main>
-          <Home />
-
-          <Projects />
-
-          <Research />
-
-          <Journey />
-
-          {/* <About /> */}
-
-          <footer className="site-footer" id="contact">
-            <div className="footer-inner">
-              <div>
-                <span className="section-kicker">HAVE A GOOD ONE</span>
-                <h2>Let's build something.</h2>
-                <p>
-                  Always happy to talk about AI, research,
-                  software or interesting ideas.
-                </p>
-                <br></br>
-                <div className="footer-socials">
-                 <a href="https://www.linkedin.com/in/divya-gupta-3a505617a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <FontAwesomeIcon icon={faLinkedin} />
-                </a>
-
-                <a href="https://github.com/vsdoe" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <FontAwesomeIcon icon={faGithub} />
-                </a>
-
-                <a href="mailto:divya2207.work@gmail.com" aria-label="Email">
-                  <FontAwesomeIcon icon={faEnvelope} />
-                </a>
-              </div>
-              </div>
-              </div>
-
-            
- 
-
-            <div className="footer-bottom">
-              <span className="mono">vsdoe © 2026</span>
-              <span>Made with code & coffee ☕</span>
-              <a href="#home">Back to top ↑</a>
-            </div>
-          </footer>
-        </main>
+      <div className="controls">
+        <button aria-pressed={lang === 'en'} onClick={() => setLang('en')}>EN</button>
+        <button aria-pressed={lang === 'de'} onClick={() => setLang('de')}>DE</button>
+        <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+          {theme === 'light' ? t.meta.themeToDark : t.meta.themeToLight}
+        </button>
       </div>
 
-      <Sidekick page="home" />
+      <nav className="dots" aria-label={t.meta.nav}>
+        {t.meta.sections.map((label, i) => (
+          <button
+            key={label}
+            aria-label={label}
+            aria-current={active === i ? 'true' : undefined}
+            onClick={() => goTo(i)}
+          >
+            <span />
+          </button>
+        ))}
+      </nav>
+
+      <main className="scroller" ref={scroller}>
+        <section {...slide(0)}>
+          <p className="kicker">{t.home.kicker}</p>
+          <div className="reveal home-name">
+            <h1>Divya <em>Gupta</em></h1>
+          </div>
+          <div className="home-bottom">
+            <p className="intro">{t.home.intro}</p>
+            <div className="contact">
+              <p className="kicker">{t.home.contact}</p>
+              <a href={links.email}>{links.emailText}</a>
+              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href={links.cv} target="_blank" rel="noopener noreferrer">{t.home.cv}</a>
+            </div>
+          </div>
+        </section>
+
+        <section {...slide(1)}>
+          <div className="reveal">
+            <h2>{t.projects.heading}</h2>
+            <div className="cols-3">
+              {t.projects.items.map((p) => (
+                <article key={p.title}>
+                  <h3>{p.title}</h3>
+                  <p>{p.text}</p>
+                  {p.url && (
+                    <a className="more" href={p.url} target="_blank" rel="noopener noreferrer">
+                      {t.projects.more}
+                    </a>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section {...slide(2)}>
+          <div className="reveal">
+            <h2>{t.thesis.heading}</h2>
+            <article className="thesis">
+              <h3>{t.thesis.title}</h3>
+              <p>{t.thesis.text}</p>
+              <a className="more" href={t.thesis.url} target="_blank" rel="noopener noreferrer">
+                {t.thesis.more}
+              </a>
+            </article>
+          </div>
+        </section>
+
+        <section {...slide(3)}>
+          <div className="reveal">
+            <h2>{t.journey.heading}</h2>
+            <div className="timeline" role="list">
+              <span className="line" aria-hidden="true" />
+              {t.journey.items.map((item, i) => (
+                <div
+                  role="listitem"
+                  key={item.title}
+                  className={`stop ${i % 2 ? 'below' : 'above'}${item.current ? ' current' : ''}`}
+                  style={{ gridColumn: i + 1 }}
+                >
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
     </>
   );
 }

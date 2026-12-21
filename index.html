@@ -3,12 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Divya Gupta | Portfolio</title>
+  <title>Divya Gupta · Applied AI Engineer</title>
+  <meta name="description" content="Applied AI engineer and MSc Computer Science student at Saarland University. Projects, master's thesis and journey." />
+  <meta property="og:title" content="Divya Gupta · Applied AI Engineer" />
+  <meta property="og:description" content="Building LLM products end to end and researching how people decide to trust AI feedback." />
+  <meta property="og:url" content="https://www.divyagupta.de/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#f8f5ee" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Space+Mono:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    // Set the theme before the page paints, so there is no flash of the wrong colours.
+    try {
+      var t = localStorage.getItem('theme');
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <div id="root"></div>
