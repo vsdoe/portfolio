@@ -56,7 +56,9 @@ export default function App() {
           }
         });
       },
-      { root: scroller.current, threshold: 0.55 }
+      // A slide counts as "on screen" when it crosses the middle of the screen.
+      // Works for the swipe layout and for normal scrolling on phones.
+      { rootMargin: '-45% 0px -45% 0px', threshold: 0 }
     );
     sections.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
@@ -108,10 +110,12 @@ export default function App() {
             <p className="intro">{t.home.intro}</p>
             <div className="contact">
               <p className="kicker">{t.home.contact}</p>
-              <a href={links.email}>{links.emailText}</a>
-              <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a href={links.cv} target="_blank" rel="noopener noreferrer">{t.home.cv}</a>
+              <div className="contact-links">
+                <a href={links.email}>{links.emailText}</a>
+                <a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href={links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href={links.cv} target="_blank" rel="noopener noreferrer">{t.home.cv}</a>
+              </div>
             </div>
           </div>
         </section>
