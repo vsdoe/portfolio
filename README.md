@@ -1,11 +1,7 @@
 # Divya Gupta: Portfolio
 
-A modern, interactive portfolio showcasing my work in AI, Machine Learning, Human-AI Interaction, and Full-Stack Development.
-
----
-
 ## About
-This portfolio highlights my research, open-source contributions, and software engineering projects. It was designed to reflect my interest in building AI-powered systems while maintaining a clean, minimal interface.
+This portfolio highlights my research, open-source contributions, and software engineering projects. It was designed to reflect my interest in building realiable AI-powered systems.
 
 Current areas of focus include:
 - 🤖 Large Language Models (LLMs)
@@ -21,4 +17,6 @@ Current areas of focus include:
 
 ---
 
-Built with React, modern AI development tools, and a lot of curiosity.
+## Design
+The visual direction was inspired by a Canva template. I adapted it into a custom, responsive React site with light and dark mode, English and German content, and an interactive timeline.
+

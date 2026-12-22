@@ -91,11 +91,11 @@ export default function App() {
         {t.meta.sections.map((label, i) => (
           <button
             key={label}
-            aria-label={label}
             aria-current={active === i ? 'true' : undefined}
             onClick={() => goTo(i)}
           >
-            <span />
+            <span className="dot-label">{label}</span>
+            <span className="dot" aria-hidden="true" />
           </button>
         ))}
       </nav>
@@ -179,6 +179,12 @@ export default function App() {
               ))}
             </div>
           </div>
+          <footer className="footer">
+            <span>© {new Date().getFullYear()} Divya Gupta</span>
+            <button onClick={() => goTo(0)}>
+              {t.meta.toTop} <span aria-hidden="true">↑</span>
+            </button>
+          </footer>
         </section>
       </main>
     </>

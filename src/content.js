@@ -1,5 +1,6 @@
 // All visible text, in English and German.
 // Rule for this site: no dashes or hyphens in visible text.
+// Exception: German compound words that need a hyphen (KI-Systeme, Open-Source-Werkzeug).
 
 export const links = {
   email: 'mailto:divya2207.work@gmail.com',
@@ -17,6 +18,7 @@ export const content = {
       themeToLight: 'Light',
       nav: 'Sections',
       sections: ['Home', 'Projects', 'Thesis', 'Journey'],
+      toTop: 'Back to top',
     },
     home: {
       kicker: 'Applied AI Engineer',
@@ -78,12 +80,13 @@ export const content = {
       themeToLight: 'Hell',
       nav: 'Abschnitte',
       sections: ['Start', 'Projekte', 'Masterarbeit', 'Werdegang'],
+      toTop: 'Nach oben',
     },
     home: {
       kicker: 'Applied AI Engineer',
       hook: "KI vorführen kann jeder. Ich baue sie so, dass man sich auf sie verlassen kann.",
       intro:
-        "Ich war schon immer ein kleiner Nerd und wollte wissen, wie Dinge funktionieren. Jede Station hat geprägt, wie ich heute entwickle. Bei FICO wurde ich von der Praktikantin zur Software Engineerin und arbeitete an Falcon, einer Plattform zur Betrugserkennung. Dort habe ich gesehen, wie Sicherheit und gutes Design zusammen etwas schaffen, auf das man sich verlassen kann. Ich wollte tiefer einsteigen, kam für den Master in Informatik an die Universität des Saarlandes und arbeitete am CISPA an der Oberfläche des Tamarin Provers, eines Werkzeugs zur Protokollverifikation. Nebenbei habe ich Kurse aus ganz verschiedenen Bereichen besucht und so AI Safety entdeckt, wo alles Gelernte zusammenkam. Heute baue ich KI Anwendungen und schreibe meine Masterarbeit über vertrauenswürdige KI.",
+        "Ich war schon immer ein kleiner Nerd und wollte wissen, wie Dinge funktionieren. Jede Station hat geprägt, wie ich heute entwickle. Bei FICO wurde ich von der Praktikantin zur Softwareentwicklerin und arbeitete an Falcon, einer Plattform zur Betrugserkennung. Dort habe ich gesehen, wie Sicherheit und gutes Design zusammen etwas schaffen, auf das man sich verlassen kann. Ich wollte tiefer einsteigen, kam für den Master in Informatik an die Universität des Saarlandes und arbeitete am CISPA an der Oberfläche des Tamarin Provers, eines Werkzeugs zur Protokollverifikation. Nebenbei habe ich Kurse aus ganz verschiedenen Bereichen besucht und so AI Safety entdeckt. Dort kam alles zusammen, was ich bis dahin gelernt hatte. Heute baue ich KI-Anwendungen und schreibe meine Masterarbeit über vertrauenswürdige KI.",
       openTo: "Offen für Werkstudentenstellen in angewandter KI, nach der Masterarbeit auch in Vollzeit.",
       contact: 'Kontakt',
       cv: 'Lebenslauf',
@@ -94,19 +97,19 @@ export const content = {
       items: [
         {
           title: 'Tamarin Prover',
-          text: "Tamarin ist ein Open Source Werkzeug, das mit symbolischer Verifikation prüft, ob Sicherheitsprotokolle Angreifern standhalten. Aus den Beweisen entstehen große Abhängigkeitsgraphen, die nur nützlich sind, wenn Menschen sie lesen können. Das Projekt hat mein Verständnis von formaler Verifikation, funktionaler Programmierung in Haskell und der Visualisierung komplexer Graphen vertieft.",
+          text: "Tamarin ist ein Open-Source-Werkzeug, das mit symbolischer Verifikation prüft, ob Sicherheitsprotokolle Angreifern standhalten. Aus den Beweisen entstehen große Abhängigkeitsgraphen, die nur nützlich sind, wenn Menschen sie lesen können. Das Projekt hat mein Verständnis von formaler Verifikation, funktionaler Programmierung in Haskell und der Visualisierung komplexer Graphen vertieft.",
           more: "Pull Request auf GitHub ansehen",
           url: 'https://github.com/tamarin-prover/tamarin-prover/pull/887',
         },
         {
           title: 'Threadline',
-          text: "Threadline ist ein agentisches System zur automatisierten Verwaltung von Bewerbungen. Agenten mit LangGraph machen aus unübersichtlichen Emails und Stellenanzeigen strukturierte Daten. Das Projekt hat mein Wissen über die Orchestrierung von Agenten, strukturierte Ausgaben und die Grenzen der Zuverlässigkeit von LLM Pipelines erweitert.",
+          text: "Threadline ist ein agentisches System zur automatisierten Verwaltung von Bewerbungen. Mit LangGraph gebaute Agenten machen aus unübersichtlichen Mails und Stellenanzeigen strukturierte Daten. Das Projekt hat mein Wissen über die Orchestrierung von Agenten, strukturierte Ausgaben und die Grenzen der Zuverlässigkeit von LLM-Pipelines erweitert.",
           more: "Quellcode auf GitHub ansehen",
           url: 'https://github.com/vsdoe/Threadline',
         },
         {
           title: 'AI Safety',
-          text: "Das Introductory Fellowship von AI Safety Saarland behandelt die technischen und gesellschaftlichen Herausforderungen beim Alignment fortgeschrittener KI Systeme. Themen sind mechanistische Interpretierbarkeit, Modellevaluation, Robustheit gegen Angriffe und KI Governance. Es hat mir eine Grundlage gegeben, um Fehlerquellen und Risiken zu analysieren, und mich gelehrt, nicht nur zu fragen, was ein Modell kann, sondern auch, was schiefgehen könnte.",
+          text: "Das Introductory Fellowship von AI Safety Saarland behandelt die technischen und gesellschaftlichen Herausforderungen beim Alignment fortgeschrittener KI-Systeme. Themen sind mechanistische Interpretierbarkeit, Modellevaluation, Robustheit gegen Angriffe und KI-Governance. Es hat mir eine Grundlage gegeben, um Fehlerquellen und Risiken zu analysieren, und mir beigebracht, nicht nur zu fragen, was ein Modell kann, sondern auch, was schiefgehen könnte.",
           more: "Zertifikat ansehen",
           url: 'https://credsverse.com/credentials/b6d43b0c-a4e4-4c41-94dd-dd451af0dc45?preview=1',
         },
@@ -118,16 +121,16 @@ export const content = {
       labBefore: 'Entsteht am',
       labName: 'LaLa Lab',
       labAfter: 'Universität des Saarlandes',
-      text: "Diese Arbeit liegt an der Schnittstelle von Mensch KI Interaktion und vertrauenswürdiger KI. Sie verbindet die Entwicklung eines Systems auf Basis von LLMs mit empirischer Nutzerforschung und untersucht, wie Menschen in der Praxis mit KI umgehen. Ziel sind Erkenntnisse für die Gestaltung zuverlässiger, am Menschen orientierter KI.",
+      text: "Diese Arbeit liegt an der Schnittstelle von Mensch-KI-Interaktion und vertrauenswürdiger KI. Sie verbindet die Entwicklung eines Systems auf Basis von LLMs mit empirischer Nutzerforschung und untersucht, wie Menschen in der Praxis mit KI umgehen. Ziel sind Erkenntnisse für die Gestaltung zuverlässiger, am Menschen orientierter KI.",
     },
     journey: {
       heading: 'Werdegang',
       items: [
         { title: "FICO · 2021 bis 2024", text: "Software Engineer, zuvor Associate Software Engineer und Praktikantin" },
-        { title: "Universität des Saarlandes · seit 2024", text: "MSc Informatik" },
+        { title: "Universität des Saarlandes · seit 2024", text: "M.Sc. Informatik" },
         { title: "CISPA · 2024 bis 2026", text: "Wissenschaftliche Hilfskraft in der Gruppe von Cas Cremers" },
         { title: "LaLa Lab · seit 2026", text: "Masterarbeit" },
-        { title: "HCI Lab · seit 2026", text: "Tutorin für Human Computer Interaction" },
+        { title: "HCI Lab · seit 2026", text: "Tutorin für Human-Computer Interaction" },
         { title: "Offen für", text: "Werkstudentenstellen in angewandter KI, nach der Masterarbeit auch in Vollzeit", current: true },
       ],
     },

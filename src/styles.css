@@ -224,17 +224,25 @@ article p { margin-top: 12px; max-width: 24em; }
   flex-direction: column;
 }
 .dots button {
-  width: 44px;
+  min-width: 44px;
   height: 44px;
   border: 0;
   background: none;
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 0 18px 0 0;
+  color: var(--ink);
+  font: 500 12px/1 'Hanken Grotesk', Arial, sans-serif;
 }
-.dots span {
+/* Section name: always shown for the current section, on hover or keyboard focus for the others */
+.dot-label { opacity: 0; transition: opacity 0.3s; }
+.dots button[aria-current='true'] .dot-label,
+.dots button:hover .dot-label,
+.dots button:focus-visible .dot-label { opacity: 1; }
+.dot {
   display: block;
   width: 8px;
   height: 8px;
@@ -243,7 +251,35 @@ article p { margin-top: 12px; max-width: 24em; }
   opacity: 0.35;
   transition: height 0.3s, opacity 0.3s;
 }
-.dots button[aria-current='true'] span { height: 28px; opacity: 1; }
+.dots button[aria-current='true'] .dot { height: 28px; opacity: 1; }
+
+/* Leave room on the right so the section names never cover text */
+#projects, #journey { padding-right: max(7vw, 150px, calc((100vw - 1600px) / 2)); }
+
+/* Footer at the bottom of the last section */
+#journey { position: relative; }
+.footer {
+  position: absolute;
+  left: max(7vw, calc((100vw - 1600px) / 2));
+  right: max(7vw, calc((100vw - 1600px) / 2));
+  bottom: 3vh;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.footer button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+.footer button:hover { opacity: 0.6; }
 
 /* Smaller laptops and tablets in landscape: tighter spacing, contact moves under the intro */
 @media (max-width: 1200px) {
@@ -261,7 +297,8 @@ article p { margin-top: 12px; max-width: 24em; }
 /* Phones, tablets in portrait, and short windows: normal scrolling, stacked layout */
 @media (max-width: 900px), (max-height: 620px) {
   .scroller { height: auto; overflow: visible; scroll-snap-type: none; }
-  .slide { height: auto; min-height: 0; padding: 88px 7vw 56px; }
+  .slide, #projects, #journey { height: auto; min-height: 0; padding: 88px 7vw 56px; }
+  .footer { position: static; margin-top: 56px; }
   #home { min-height: 100vh; min-height: 100svh; padding-bottom: 48px; }
   .home-name { margin-top: 12vh; margin-bottom: 12vh; }
   .home-name h1 { white-space: normal; }
@@ -287,7 +324,7 @@ article p { margin-top: 12px; max-width: 24em; }
 
 @media (max-width: 600px) {
   html, body { font-size: 15px; }
-  .slide { padding-left: 24px; padding-right: 24px; }
+  .slide, #projects, #journey { padding-left: 24px; padding-right: 24px; }
   .controls { padding: 4px 18px; }
   .home-name h1 { font-size: clamp(42px, 13vw, 64px); }
   .cols-3, .timeline { grid-template-columns: 1fr; }
