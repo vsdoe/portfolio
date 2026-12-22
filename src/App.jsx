@@ -107,7 +107,11 @@ export default function App() {
             <h1>Divya <em>Gupta</em></h1>
           </div>
           <div className="home-bottom">
-            <p className="intro">{t.home.intro}</p>
+            <div className="intro">
+              <p className="hook">{t.home.hook}</p>
+              <p>{t.home.intro}</p>
+              <p className="open-to">{t.home.openTo}</p>
+            </div>
             <div className="contact">
               <p className="kicker">{t.home.contact}</p>
               <div className="contact-links">
@@ -130,12 +134,15 @@ export default function App() {
                   <p>{p.text}</p>
                   {p.url && (
                     <a className="more" href={p.url} target="_blank" rel="noopener noreferrer">
-                      {t.projects.more}
+                      {p.more}
                     </a>
                   )}
                 </article>
               ))}
             </div>
+            <a className="button" href={links.github} target="_blank" rel="noopener noreferrer">
+              {t.projects.allOnGithub}
+            </a>
           </div>
         </section>
 
@@ -144,10 +151,12 @@ export default function App() {
             <h2>{t.thesis.heading}</h2>
             <article className="thesis">
               <h3>{t.thesis.title}</h3>
+              <p className="lab">
+                {t.thesis.labBefore}{' '}
+                <a href={links.lab} target="_blank" rel="noopener noreferrer">{t.thesis.labName}</a>
+                , {t.thesis.labAfter}
+              </p>
               <p>{t.thesis.text}</p>
-              <a className="more" href={t.thesis.url} target="_blank" rel="noopener noreferrer">
-                {t.thesis.more}
-              </a>
             </article>
           </div>
         </section>
@@ -162,7 +171,7 @@ export default function App() {
                   role="listitem"
                   key={item.title}
                   className={`stop ${i % 2 ? 'below' : 'above'}${item.current ? ' current' : ''}`}
-                  style={{ gridColumn: i + 1 }}
+                  style={{ gridColumn: `${i + 1} / span 2` }}
                 >
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>

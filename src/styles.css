@@ -112,7 +112,7 @@ article p { margin-top: 12px; max-width: 24em; }
 .home-bottom {
   margin-top: auto;
   display: grid;
-  grid-template-columns: minmax(0, 34em) auto;
+  grid-template-columns: minmax(0, 46em) auto;
   justify-content: space-between;
   align-items: end;
   gap: 32px 48px;
@@ -127,6 +127,10 @@ article p { margin-top: 12px; max-width: 24em; }
   gap: 8px 26px;
 }
 
+.intro p { max-width: none; }
+.intro .hook { margin-bottom: 14px; font-size: 1.6em; line-height: 1.3; letter-spacing: -0.01em; }
+.intro .open-to { margin-top: 14px; font-weight: 600; }
+
 /* Projects */
 .cols-3 {
   margin-top: 7vh;
@@ -135,18 +139,31 @@ article p { margin-top: 12px; max-width: 24em; }
   gap: 6vw;
 }
 
+.button {
+  display: inline-block;
+  margin-top: 6vh;
+  padding: 11px 20px;
+  border: 1.5px solid var(--muted);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
 /* Thesis */
 .thesis { margin-top: 7vh; max-width: 40em; }
 .thesis p { max-width: none; }
+.thesis .lab { margin-bottom: 14px; color: var(--muted); }
+.thesis .lab a { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 
 /* Journey timeline: one line, stops alternate above and below */
 .timeline {
   margin-top: 10vh;
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  /* six stops, each two columns wide, so stops above and below the line can overlap */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   grid-template-rows: auto 1.5px auto;
-  column-gap: 4vw;
+  column-gap: 0;
   font-size: 14px;
   line-height: 1.55;
 }
@@ -167,7 +184,7 @@ article p { margin-top: 12px; max-width: 24em; }
   border-right: 1.5px solid var(--muted);
   transform: rotate(45deg);
 }
-.stop { border-left: 1.5px solid var(--muted); padding-left: 20px; }
+.stop { border-left: 1.5px solid var(--muted); padding: 0 24px 0 20px; }
 .stop.above { grid-row: 1; padding-bottom: 28px; }
 .stop.below { grid-row: 3; padding-top: 28px; }
 .stop:first-of-type { margin-left: 4px; }
@@ -230,11 +247,15 @@ article p { margin-top: 12px; max-width: 24em; }
 
 /* Smaller laptops and tablets in landscape: tighter spacing, contact moves under the intro */
 @media (max-width: 1200px) {
-  .home-bottom { grid-template-columns: minmax(0, 36em); justify-content: start; }
+  .home-bottom { grid-template-columns: minmax(0, 46em); justify-content: start; }
   .contact { text-align: left; }
   .contact-links { justify-content: flex-start; }
   .cols-3 { gap: 4vw; }
-  .timeline { column-gap: 3vw; }
+}
+
+/* Short laptop screens: move the name up so the intro has room */
+@media (max-height: 800px) {
+  .home-name { margin-top: 5vh; }
 }
 
 /* Phones, tablets in portrait, and short windows: normal scrolling, stacked layout */
