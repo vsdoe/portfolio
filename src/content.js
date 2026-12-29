@@ -5,7 +5,7 @@
 export const links = {
   email: 'mailto:divya2207.work@gmail.com',
   emailText: 'divya2207.work@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/divya-gupta-3a505617a',
+  linkedin: 'https://www.linkedin.com/in/div-gupta',
   github: 'https://github.com/vsdoe',
   cv: '/resume.pdf',
   lab: 'https://lala.cs.uni-saarland.de/',
